@@ -395,7 +395,7 @@ current_chat = st.session_state.chats[current_id]
 # ---------------------------------------------------------------------------
 with st.sidebar:
     st.markdown("### 🎓 Campus Agent")
-   st.markdown(
+    st.markdown(
     f'<div class="user-pill"><span style="color:#00F0FF;">ID // OPERATOR</span><br><b>{user_name.upper()}</b><br><span style="opacity:0.65;font-size:0.68rem;">{user_email}</span></div>',
     unsafe_allow_html=True,
 )
