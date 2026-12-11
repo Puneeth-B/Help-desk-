@@ -30,55 +30,17 @@ CHANNELS = [
 ]
 
 # ---------------------------------------------------------------------------
-# 2. Base Custom CSS
+# 2. Load External Sci-Fi Stylesheet
 # ---------------------------------------------------------------------------
-st.markdown(
-    """
-    <style>
-        footer {visibility: hidden;}
+def load_css(path: str = "style.css"):
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
+    except FileNotFoundError:
+        pass
 
-        section[data-testid="stSidebar"] .stButton > button {
-            justify-content: flex-start;
-            text-align: left;
-            border-radius: 10px;
-            padding: 0.45rem 0.75rem;
-            font-size: 0.9rem;
-        }
+load_css()
 
-        .welcome-box {
-            text-align: center;
-            padding: 2.5rem 1rem 1.5rem 1rem;
-        }
-        .welcome-box h1 {
-            font-size: 2.1rem;
-            font-weight: 700;
-            margin-bottom: 0.4rem;
-        }
-        .welcome-box p {
-            opacity: 0.75;
-            font-size: 1rem;
-        }
-
-        .status-badge {
-            font-size: 0.78rem;
-            padding: 0.35rem 0.65rem;
-            border-radius: 8px;
-            border: 1px solid rgba(128, 128, 128, 0.25);
-            opacity: 0.85;
-            margin-bottom: 0.75rem;
-        }
-
-        .user-pill {
-            font-size: 0.82rem;
-            padding: 0.45rem 0.65rem;
-            border-radius: 10px;
-            background: rgba(128, 128, 128, 0.12);
-            margin-bottom: 0.65rem;
-        }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
 
 # ---------------------------------------------------------------------------
 # 3. Cached Clients & Campus Knowledge Base
@@ -103,6 +65,7 @@ client = get_gemini_client()
 supabase = get_supabase()
 campus_data, timetables_data = load_static_data()
 
+
 # ---------------------------------------------------------------------------
 # 4. Google Sign-In Gate
 # ---------------------------------------------------------------------------
@@ -110,8 +73,10 @@ if not st.user.is_logged_in:
     st.markdown(
         """
         <div class="welcome-box">
-            <h1>🎓 Campus Helpdesk & Tutor</h1>
-            <p>Sign in with Google to save your AI chats, track deadlines, and join campus chat.</p>
+            <div class="sys-tag">// BIET.OS :: AUTHENTICATION_REQUIRED</div>
+            <h1>CAMPUS HELPDESK // TERMINAL</h1>
+            <p>Verify Google credentials to sync persistent AI sessions, deadline telemetry, and campus comms.</p>
+            <div class="hazard-strip"></div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -430,10 +395,10 @@ current_chat = st.session_state.chats[current_id]
 # ---------------------------------------------------------------------------
 with st.sidebar:
     st.markdown("### 🎓 Campus Agent")
-    st.markdown(
-        f'<div class="user-pill">👤 <b>{user_name}</b><br><span style="opacity:0.7;font-size:0.75rem;">{user_email}</span></div>',
-        unsafe_allow_html=True,
-    )
+   st.markdown(
+    f'<div class="user-pill"><span style="color:#00F0FF;">ID // OPERATOR</span><br><b>{user_name.upper()}</b><br><span style="opacity:0.65;font-size:0.68rem;">{user_email}</span></div>',
+    unsafe_allow_html=True,
+)
 
     active_page = st.radio(
         "Navigate",
@@ -448,6 +413,7 @@ with st.sidebar:
         f'<div class="status-badge">🟢 {len(campus_data)} campus topics & {len(timetables_data["sections"])} timetables loaded</div>',
         unsafe_allow_html=True,
     )
+
 
     if active_page == "🤖 AI Agent":
         if st.button("＋ New Chat", use_container_width=True, type="primary"):
@@ -501,6 +467,24 @@ with st.sidebar:
 
     st.divider()
     st.button("🚪 Log out", on_click=st.logout, use_container_width=True)
+
+mode_code = {
+    "🤖 AI Agent": "MOD.01 // AI_AGENT",
+    "📅 Calendar & Deadlines": "MOD.02 // DEADLINE_GRID",
+    "🗣️ Community Chat": "MOD.03 // COMMS_FEED",
+}[active_page]
+sec_tag = f"SEC.{selected_section}" if selected_section != "Auto-detect" else "SEC.AUTO"
+
+st.markdown(
+    f"""
+    <div class="hud-topbar">
+        <span><span class="hud-pulse"></span>BIET.HELPDESK_OS // {mode_code}</span>
+        <span>{sec_tag} &nbsp;|&nbsp; {datetime.now(IST).strftime('%d %b %Y // %H:%M IST')}</span>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
 
 # ===========================================================================
 # PAGE 1: AI AGENT
@@ -557,14 +541,16 @@ if active_page == "🤖 AI Agent":
 
     if len(current_chat["messages"]) == 0:
         st.markdown(
-            """
-            <div class="welcome-box">
-                <h1>🎓 Campus Helpdesk & Tutor</h1>
-                <p>Verified schedules, deadlines, & step-by-step academic help — synced to your account.</p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+    """
+    <div class="welcome-box">
+        <div class="sys-tag">// UNIT: CAMPUS_AGENT_V2 :: STATUS ONLINE</div>
+        <h1>ACADEMIC &amp; CAMPUS COMMAND</h1>
+        <p>Query verified 21-section timetables, C lab schedules, active deadlines, or run step-by-step code analysis.</p>
+        <div class="hazard-strip"></div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
         starters = [
             ("📅 C Lab Schedule", "When and where is Batch A1 C Lab?"),
