@@ -1,356 +1,286 @@
-@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
-    --bg-void: #08090B;
-    --bg-panel: #101216;
-    --bg-elevated: #171A21;
-    --border-dim: #242832;
-    --border-bright: #3F4756;
-    --volt: #E2FF00;         /* Acid Volt (Marathon / Endfield accent) */
-    --cyan: #00F0FF;         /* Secondary telemetry cyan */
-    --alert: #FF2E4C;        /* Industrial crimson */
-    --text-main: #F2F4F8;
-    --text-muted: #8A93A2;
-    --font-display: 'Chakra Petch', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --bg-base: #0B0D12;
+    --bg-sidebar: #0E1117;
+    --bg-surface: rgba(20, 24, 33, 0.72);
+    --bg-surface-hover: rgba(29, 35, 48, 0.88);
+    --border-subtle: rgba(255, 255, 255, 0.07);
+    --border-hover: rgba(255, 255, 255, 0.16);
+
+    /* Accent presets — swap these two lines to change the mood */
+    --accent: #7DD3FC;                        /* Calm Ice Cyan (default) */
+    --accent-soft: rgba(125, 211, 252, 0.11);
+    --accent-border: rgba(125, 211, 252, 0.30);
+
+    /* Muted Endfield Sage-Volt:  --accent: #BFD66B;  --accent-soft: rgba(191, 214, 107, 0.11);  --accent-border: rgba(191, 214, 107, 0.30); */
+    /* Soft Nothing Crimson:      --accent: #E85D66;  --accent-soft: rgba(232, 93, 102, 0.12);   --accent-border: rgba(232, 93, 102, 0.32); */
+
+    --text-primary: #ECEFF6;
+    --text-secondary: #98A2B3;
+    --text-muted: #667085;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --font-display: 'Space Grotesk', sans-serif;
     --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
 }
 
-/* ---------- 1. Global Canvas & Technical Blueprint Grid ---------- */
+/* ---------- 1. Base Canvas & Soft Ambient Glow ---------- */
 [data-testid="stAppViewContainer"] {
-    background-color: var(--bg-void);
+    background-color: var(--bg-base);
     background-image:
-        linear-gradient(rgba(226, 255, 0, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(226, 255, 0, 0.03) 1px, transparent 1px),
-        radial-gradient(circle at 50% -10%, rgba(226, 255, 0, 0.08), transparent 45%);
-    background-size: 36px 36px, 36px 36px, 100% 100%;
-    color: var(--text-main);
+        radial-gradient(ellipse 80% 40% at 50% -12%, rgba(125, 211, 252, 0.07), transparent 65%),
+        radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.03) 1px, transparent 0);
+    background-size: 100% 100%, 28px 28px;
+    color: var(--text-primary);
     font-family: var(--font-body);
 }
 
-/* Keep header transparent so mobile sidebar toggle still works */
 [data-testid="stHeader"] {
-    background: rgba(8, 9, 11, 0.85) !important;
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border-dim);
+    background: rgba(11, 13, 18, 0.72) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
 }
-[data-testid="stDecoration"], footer {
+
+[data-testid="stDecoration"],
+footer {
     display: none !important;
 }
 
-/* Brutalist zero-radius reset across standard containers */
-.stTextInput input,
-.stTextArea textarea,
-.stSelectbox > div > div,
-.stDateInput input,
-.stTimeInput input,
-[data-testid="stExpander"],
-[data-testid="stVerticalBlockBorderWrapper"] {
-    border-radius: 0px !important;
-}
-
-/* ---------- 2. Typography ---------- */
-h1, h2, h3, .hud-title {
+/* ---------- 2. Refined Typography ---------- */
+h1, h2, h3 {
     font-family: var(--font-display) !important;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-weight: 700 !important;
+    letter-spacing: -0.02em;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
 }
 
-.stCaption, label, [data-testid="stWidgetLabel"] p {
-    font-family: var(--font-mono) !important;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: 0.76rem !important;
-    color: var(--text-muted) !important;
+.stCaption,
+[data-testid="stWidgetLabel"] p {
+    font-family: var(--font-body) !important;
+    font-size: 0.78rem !important;
+    font-weight: 500 !important;
+    color: var(--text-secondary) !important;
+    letter-spacing: 0.01em;
 }
 
-/* ---------- 3. Sidebar: Tactical Command Deck ---------- */
+/* ---------- 3. Sidebar: Quiet Navigation Rail ---------- */
 section[data-testid="stSidebar"] {
-    background-color: #0B0D10 !important;
-    border-right: 1px solid var(--border-dim);
-    background-image: linear-gradient(180deg, rgba(226, 255, 0, 0.04) 0%, transparent 180px);
+    background-color: var(--bg-sidebar) !important;
+    border-right: 1px solid var(--border-subtle);
 }
 
 section[data-testid="stSidebar"] hr {
-    border-color: var(--border-dim) !important;
-    margin: 0.8rem 0 !important;
+    border-color: var(--border-subtle) !important;
+    margin: 0.85rem 0 !important;
 }
 
-/* Radio navigation styled as sharp tactical tabs */
+/* Hide raw radio dots and turn sidebar items into smooth nav pills */
+section[data-testid="stSidebar"] [role="radiogroup"] {
+    gap: 0.3rem;
+}
+
 section[data-testid="stSidebar"] [role="radiogroup"] label {
-    background: var(--bg-panel);
-    border: 1px solid var(--border-dim);
-    border-left: 3px solid transparent;
-    padding: 0.55rem 0.75rem !important;
-    margin-bottom: 0.35rem;
-    transition: all 0.12s ease;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.75rem !important;
     width: 100%;
+    transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+section[data-testid="stSidebar"] [role="radiogroup"] label > div:first-child {
+    display: none !important;
+}
+
+section[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: rgba(255, 255, 255, 0.04);
 }
 
 section[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
-    background: rgba(226, 255, 0, 0.09);
-    border-color: var(--border-bright);
-    border-left: 3px solid var(--volt);
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
 }
 
 section[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) p {
-    color: var(--volt) !important;
-    font-weight: 700 !important;
+    color: var(--accent) !important;
+    font-weight: 600 !important;
 }
 
-/* ---------- 4. Buttons: Chamfered Endfield Geometry + Volt Inversion ---------- */
+/* ---------- 4. Buttons: Soft Glass & Tinted Primary ---------- */
 .stButton > button,
 .stDownloadButton > button,
 .stFormSubmitButton > button {
-    font-family: var(--font-mono) !important;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: 0.78rem !important;
-    font-weight: 600 !important;
-    border-radius: 0px !important;
-    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-    transition: background-color 0.12s ease, color 0.12s ease, transform 0.08s ease !important;
+    font-family: var(--font-body) !important;
+    font-size: 0.84rem !important;
+    font-weight: 500 !important;
+    border-radius: var(--radius-sm) !important;
+    white-space: normal !important;
+    height: auto !important;
+    line-height: 1.45 !important;
+    padding: 0.55rem 0.9rem !important;
+    transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease),
+                transform 0.2s var(--ease), box-shadow 0.2s var(--ease) !important;
 }
 
-/* Primary button: solid Marathon Acid Volt */
+/* Primary button: frosted accent tint instead of harsh neon block */
 .stButton > button[kind="primary"],
 .stFormSubmitButton > button[kind="primary"] {
-    background-color: var(--volt) !important;
-    color: #08090B !important;
-    border: none !important;
+    background-color: var(--accent-soft) !important;
+    color: var(--accent) !important;
+    border: 1px solid var(--accent-border) !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
 }
 
 .stButton > button[kind="primary"]:hover,
 .stFormSubmitButton > button[kind="primary"]:hover {
-    background-color: #FFFFFF !important;
-    color: #08090B !important;
+    background-color: rgba(125, 211, 252, 0.19) !important;
+    border-color: var(--accent) !important;
     transform: translateY(-1px);
+    box-shadow: 0 4px 18px rgba(125, 211, 252, 0.12);
 }
 
-/* Secondary & download buttons: dark industrial plate */
+/* Secondary & download buttons: understated dark glass */
 .stButton > button[kind="secondary"],
 .stDownloadButton > button {
-    background-color: var(--bg-elevated) !important;
-    color: var(--text-main) !important;
-    border: 1px solid var(--border-bright) !important;
+    background-color: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-subtle) !important;
 }
 
 .stButton > button[kind="secondary"]:hover,
 .stDownloadButton > button:hover {
-    background-color: var(--volt) !important;
-    color: #08090B !important;
-    border-color: var(--volt) !important;
+    background-color: var(--bg-surface-hover) !important;
+    border-color: var(--border-hover) !important;
+    transform: translateY(-1px);
+}
+
+/* Make main-area starter prompt cards left-aligned and roomy */
+[data-testid="stMainBlockContainer"] .stButton > button[kind="secondary"] {
+    text-align: left;
+    justify-content: flex-start;
+    padding: 0.85rem 1rem !important;
+    border-radius: var(--radius-md) !important;
 }
 
 section[data-testid="stSidebar"] .stButton > button {
     justify-content: flex-start;
     text-align: left;
-    padding: 0.45rem 0.7rem;
+    padding: 0.48rem 0.72rem !important;
+    font-size: 0.82rem !important;
 }
 
-/* ---------- 5. Custom HUD Banners, User Card & Telemetry Bar ---------- */
+/* ---------- 5. Subtle HUD Header, Welcome Card & User Pill ---------- */
 .hud-topbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.45rem 0.85rem;
-    margin-bottom: 1.1rem;
-    background: var(--bg-panel);
-    border: 1px solid var(--border-dim);
-    border-top: 2px solid var(--volt);
+    padding: 0.45rem 0.9rem;
+    margin-bottom: 1.25rem;
+    background: var(--bg-surface);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
+    letter-spacing: 0.04em;
     color: var(--text-muted);
 }
 
 .hud-pulse {
     display: inline-block;
-    width: 7px;
-    height: 7px;
-    background: var(--volt);
-    margin-right: 6px;
-    box-shadow: 0 0 8px var(--volt);
-    animation: hudBlink 1.8s infinite;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-right: 8px;
+    box-shadow: 0 0 8px var(--accent);
+    animation: gentlePulse 3s ease-in-out infinite;
 }
 
-@keyframes hudBlink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.25; }
+@keyframes gentlePulse {
+    0%, 100% { opacity: 0.95; }
+    50% { opacity: 0.35; }
 }
 
 .welcome-box {
-    position: relative;
     text-align: left;
-    padding: 1.75rem 1.75rem 1.5rem 1.75rem;
-    margin: 0.5rem 0 1.4rem 0;
-    background: linear-gradient(135deg, #12151C 0%, #0B0D11 100%);
-    border: 1px solid var(--border-bright);
-    border-left: 5px solid var(--volt);
-    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+    padding: 1.65rem 1.85rem;
+    margin: 0.4rem 0 1.4rem 0;
+    background: linear-gradient(145deg, rgba(24, 29, 41, 0.72) 0%, rgba(14, 17, 24, 0.85) 100%);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.28);
 }
 
 .welcome-box .sys-tag {
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    color: var(--volt);
-    text-transform: uppercase;
-    margin-bottom: 0.4rem;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    opacity: 0.9;
+    margin-bottom: 0.5rem;
 }
 
 .welcome-box h1 {
-    font-size: 2rem;
+    font-size: 1.75rem !important;
     margin: 0 0 0.45rem 0;
-    color: #FFFFFF;
-    line-height: 1.1;
+    line-height: 1.2;
 }
 
 .welcome-box p {
-    color: var(--text-muted);
+    color: var(--text-secondary);
     font-size: 0.92rem;
+    line-height: 1.55;
     margin: 0;
-    max-width: 58ch;
+    max-width: 56ch;
 }
 
+/* Automatically remove the loud diagonal hazard bar */
 .hazard-strip {
-    height: 6px;
-    width: 100%;
-    margin-top: 1.2rem;
-    background: repeating-linear-gradient(
-        -45deg,
-        var(--volt),
-        var(--volt) 8px,
-        #08090B 8px,
-        #08090B 16px
-    );
-    opacity: 0.85;
+    display: none;
 }
 
 .user-pill {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    padding: 0.65rem 0.75rem;
-    background: var(--bg-panel);
-    border: 1px solid var(--border-dim);
-    border-left: 3px solid var(--cyan);
-    margin-bottom: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    padding: 0.7rem 0.8rem;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    margin-bottom: 0.85rem;
+    line-height: 1.45;
 }
 
 .status-badge {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 0.45rem 0.65rem;
-    background: rgba(226, 255, 0, 0.05);
-    border: 1px solid rgba(226, 255, 0, 0.25);
-    color: var(--volt);
+    font-size: 0.69rem;
+    padding: 0.45rem 0.7rem;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
     margin-bottom: 0.85rem;
 }
 
-/* ---------- 6. Chat Messages: Asymmetric Sci-Fi Frames ---------- */
+/* ---------- 6. Smooth Chat Bubbles & Inputs ---------- */
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 [data-testid="stChatMessage"] {
-    background-color: var(--bg-panel) !important;
-    border: 1px solid var(--border-dim);
-    border-radius: 0px !important;
-    padding: 1rem 1.15rem !important;
-    margin-bottom: 0.85rem !important;
-    position: relative;
-}
-
-/* Assistant message: cyan telemetry accent on left */
-[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) {
-    border-left: 3px solid var(--cyan);
-    background: linear-gradient(90deg, rgba(0, 240, 255, 0.04) 0%, var(--bg-panel) 28%) !important;
-}
-
-/* User message: acid-volt accent on right */
-[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
-    border-right: 3px solid var(--volt);
-    background: linear-gradient(270deg, rgba(226, 255, 0, 0.05) 0%, var(--bg-elevated) 28%) !important;
-}
-
-/* Keep AI answer prose crisp & readable */
-[data-testid="stChatMessage"] p,
-[data-testid="stChatMessage"] li {
-    font-family: var(--font-body);
-    font-size: 0.94rem;
-    line-height: 1.6;
-}
-
-/* Inline code and code blocks inside chat */
-[data-testid="stChatMessage"] code {
-    font-family: var(--font-mono) !important;
-    background: #08090B !important;
-    color: var(--volt) !important;
-    border: 1px solid var(--border-dim);
-    border-radius: 0px !important;
-    padding: 0.1rem 0.35rem;
-}
-
-[data-testid="stChatMessage"] pre {
-    background: #060709 !important;
-    border: 1px solid var(--border-bright) !important;
-    border-left: 3px solid var(--volt) !important;
-    border-radius: 0px !important;
-}
-
-/* ---------- 7. Bottom Chat Input Dock ---------- */
-[data-testid="stBottomBlockContainer"] {
-    background: linear-gradient(180deg, transparent 0%, rgba(8, 9, 11, 0.96) 28%) !important;
-    padding-top: 1rem !important;
-}
-
-[data-testid="stChatInput"] > div {
-    background-color: #0E1015 !important;
-    border: 1px solid var(--border-bright) !important;
-    border-left: 3px solid var(--volt) !important;
-    border-radius: 0px !important;
-    box-shadow: 0 0 24px rgba(0, 0, 0, 0.6);
-}
-
-[data-testid="stChatInput"] > div:focus-within {
-    border-color: var(--volt) !important;
-    box-shadow: 0 0 0 1px var(--volt), 0 0 18px rgba(226, 255, 0, 0.15) !important;
-}
-
-[data-testid="stChatInput"] textarea {
-    font-family: var(--font-mono) !important;
-    font-size: 0.88rem !important;
-}
-
-/* ---------- 8. Deadline Cards & Expanders ---------- */
-[data-testid="stVerticalBlockBorderWrapper"] {
-    background: var(--bg-panel) !important;
-    border: 1px solid var(--border-dim) !important;
-    border-left: 3px solid var(--border-bright) !important;
-    transition: border-color 0.15s ease;
-}
-
-[data-testid="stVerticalBlockBorderWrapper"]:hover {
-    border-color: var(--border-bright) !important;
-    border-left-color: var(--volt) !important;
-}
-
-[data-testid="stExpander"] {
-    background: var(--bg-panel) !important;
-    border: 1px solid var(--border-bright) !important;
-}
-
-/* ---------- 9. Custom Thin Sci-Fi Scrollbar ---------- */
-::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-}
-::-webkit-scrollbar-track {
-    background: var(--bg-void);
-}
-::-webkit-scrollbar-thumb {
-    background: var(--border-bright);
-}
-::-webkit-scrollbar-thumb:hover {
-    background: var(--volt);
-}
+    background-color: var(--bg
