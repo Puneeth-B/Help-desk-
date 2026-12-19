@@ -438,7 +438,7 @@ with st.sidebar:
                     st.session_state.current_chat_id = cid
                     st.rerun()
 
-            with col2:
+            with col_del:
                 if st.button("", icon=":material/delete:", key=f"del_{chat_id}", type="tertiary", help="Delete chat"):
                     db_delete_chat(cid)
                     del st.session_state.chats[cid]
