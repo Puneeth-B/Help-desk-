@@ -788,7 +788,7 @@ elif active_page == "🗣️ Community Chat":
                     st.caption(f"**{m['author_name']}**{sec_label} • {ts_label}")
                     st.markdown(m["content"])
                 with del_col:
-                    if is_mine and if st.button("", icon=":material/delete:", key=f"del_msg_{msg['id']}", type="tertiary", help="Delete message"):
+                    if is_mine and st.button("", icon=":material/delete:", key=f"del_msg_{msg['id']}", type="tertiary", help="Delete message"):
                         db_delete_community_message(m["id"], user_email)
                         st.rerun()
 
