@@ -8,7 +8,7 @@
     --border-subtle: rgba(255, 255, 255, 0.07);
     --border-hover: rgba(255, 255, 255, 0.16);
 
-    /* Accent presets — swap these two lines to change the mood */
+    /* Accent presets — swap these lines to change the mood */
     --accent: #7DD3FC;                        /* Calm Ice Cyan (default) */
     --accent-soft: rgba(125, 211, 252, 0.11);
     --accent-border: rgba(125, 211, 252, 0.30);
@@ -243,7 +243,6 @@ section[data-testid="stSidebar"] .stButton > button {
     max-width: 56ch;
 }
 
-/* Automatically remove the loud diagonal hazard bar */
 .hazard-strip {
     display: none;
 }
@@ -283,8 +282,107 @@ section[data-testid="stSidebar"] .stButton > button {
 }
 
 [data-testid="stChatMessage"] {
-    background-color: var(--bg
-/* Subtle borderless delete / tertiary icon buttons */
+    background-color: var(--bg-surface) !important;
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md) !important;
+    padding: 1rem 1.2rem !important;
+    margin-bottom: 0.8rem !important;
+    animation: fadeSlideUp 0.25s var(--ease);
+}
+
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) {
+    border-left: 2px solid var(--accent-border);
+}
+
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+    background-color: rgba(255, 255, 255, 0.035) !important;
+    border-color: rgba(255, 255, 255, 0.09);
+}
+
+[data-testid="stChatMessage"] p,
+[data-testid="stChatMessage"] li {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--text-primary);
+}
+
+[data-testid="stChatMessage"] code {
+    font-family: var(--font-mono) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: var(--accent) !important;
+    border-radius: 5px !important;
+    padding: 0.12rem 0.38rem;
+    font-size: 0.84em;
+}
+
+[data-testid="stChatMessage"] pre {
+    background: #090B10 !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-sm) !important;
+}
+
+/* Floating frosted chat input dock */
+[data-testid="stBottomBlockContainer"] {
+    background: linear-gradient(180deg, transparent 0%, rgba(11, 13, 18, 0.94) 32%) !important;
+    padding-top: 1.1rem !important;
+}
+
+[data-testid="stChatInput"] > div {
+    background-color: rgba(18, 22, 30, 0.92) !important;
+    border: 1px solid var(--border-hover) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+[data-testid="stChatInput"] > div:focus-within {
+    border-color: var(--accent-border) !important;
+    box-shadow: 0 0 0 3px var(--accent-soft), 0 8px 28px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ---------- 7. Form Fields, Expanders & Deadline Cards ---------- */
+.stTextInput input,
+.stTextArea textarea,
+.stSelectbox > div > div,
+.stDateInput input,
+.stTimeInput input {
+    background-color: rgba(18, 22, 30, 0.85) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-sm) !important;
+    transition: border-color 0.2s var(--ease);
+}
+
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stExpander"] {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-md) !important;
+    transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    border-color: var(--border-hover) !important;
+    background: var(--bg-surface-hover) !important;
+}
+
+/* ---------- 8. Subtle Scrollbar ---------- */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.26);
+}
+
+/* ---------- 9. Subtle Borderless Delete / Tertiary Icon Buttons ---------- */
 .stButton > button[kind="tertiary"],
 section[data-testid="stSidebar"] .stButton > button[kind="tertiary"] {
     background-color: transparent !important;
