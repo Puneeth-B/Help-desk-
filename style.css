@@ -284,3 +284,25 @@ section[data-testid="stSidebar"] .stButton > button {
 
 [data-testid="stChatMessage"] {
     background-color: var(--bg
+/* Subtle borderless delete / tertiary icon buttons */
+.stButton > button[kind="tertiary"],
+section[data-testid="stSidebar"] .stButton > button[kind="tertiary"] {
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    color: var(--text-muted) !important;
+    justify-content: center !important;
+    padding: 0.42rem !important;
+    min-height: 36px;
+    opacity: 0.55;
+    transition: color 0.2s var(--ease), background-color 0.2s var(--ease),
+                opacity 0.2s var(--ease) !important;
+}
+
+.stButton > button[kind="tertiary"]:hover,
+section[data-testid="stSidebar"] .stButton > button[kind="tertiary"]:hover {
+    color: #F87171 !important;
+    background-color: rgba(248, 113, 113, 0.10) !important;
+    border-color: rgba(248, 113, 113, 0.22) !important;
+    opacity: 1;
+    transform: none !important;
+}
